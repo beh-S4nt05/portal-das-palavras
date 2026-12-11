@@ -1,0 +1,18 @@
+# Banco isolado SOMENTE para testes locais; não usar para produção.
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: "no"
+    environment:
+      POSTGRES_DB: portal_qa
+      POSTGRES_USER: portal_qa
+      POSTGRES_PASSWORD: senha_descartavel_qa_sem_dados
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portal_qa -d portal_qa"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    tmpfs:
+      - /var/lib/postgresql/data

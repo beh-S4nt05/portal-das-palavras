@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Portal das Palavras</string>
+    <string name="titulo_inicio">Início</string>
+    <string name="titulo_biblia">Bíblia</string>
+    <string name="titulo_hinarios">Hinários</string>
+    <string name="titulo_leitura">Leitura</string>
+    <string name="titulo_favoritos">Favoritos</string>
+    <string name="titulo_anotacoes">Anotações</string>
+    <string name="erro_generico">Não foi possível concluir a solicitação. Tente novamente.</string>
+    <string name="erro_saldo">Você não possui créditos suficientes para gerar uma reflexão extra.</string>
+    <string name="titulo_termos">Termos e direitos autorais</string>
+    <string name="aviso_direitos_hinos">Leitura gratuita não significa reprodução livre de direitos autorais.</string>
+</resources>

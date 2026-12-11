@@ -1,0 +1,892 @@
+openapi: 3.1.0
+info:
+  title: Portal das Palavras — contrato
+  version: 2.4.0
+paths:
+  /v1/wallet:
+    get:
+      summary: Get Wallet
+      operationId: get_wallet_v1_wallet_get
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletResponse'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Service Unavailable
+  /v1/wallet/transactions:
+    get:
+      summary: Get Transactions
+      operationId: get_transactions_v1_wallet_transactions_get
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Cursor
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 25
+          title: Limit
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LedgerPage'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Service Unavailable
+  /v1/daily/refresh:
+    post:
+      summary: Post Daily
+      operationId: post_daily_v1_daily_refresh_post
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DailyInspiration'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Service Unavailable
+  /v1/generations/extra:
+    post:
+      summary: Post Extra
+      operationId: post_extra_v1_generations_extra_post
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Idempotency-Key
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExtraGenerationRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenerationStatus'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Service Unavailable
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenerationStatus'
+          description: Accepted
+  /v1/generations/{generation_id}:
+    get:
+      summary: Get Generation
+      operationId: get_generation_v1_generations__generation_id__get
+      parameters:
+      - name: generation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Generation Id
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenerationStatus'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Service Unavailable
+  /v1/purchases/packages:
+    get:
+      summary: Get Packages
+      operationId: get_packages_v1_purchases_packages_get
+      parameters:
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditPackages'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Service Unavailable
+  /v1/purchases/verify:
+    post:
+      summary: Post Purchase
+      operationId: post_purchase_v1_purchases_verify_post
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Idempotency-Key
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PurchaseVerifyRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseStatus'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Service Unavailable
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseStatus'
+          description: Accepted
+  /v1/purchases/checkout:
+    post:
+      summary: Post Checkout
+      operationId: post_checkout_v1_purchases_checkout_post
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Idempotency-Key
+      - name: Authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckoutResponse'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+          description: Service Unavailable
+components:
+  schemas:
+    ApiError:
+      properties:
+        code:
+          type: string
+          enum:
+          - UNAUTHORIZED
+          - INSUFFICIENT_CREDITS
+          - INVALID_REFERENCE
+          - VALIDATION_FAILED
+          - RATE_LIMITED
+          - GENERATION_UNAVAILABLE
+          - PURCHASE_INVALID
+          - OPERATION_NOT_FOUND
+          - CONFLICT
+          title: Code
+        message:
+          type: string
+          minLength: 1
+          title: Message
+        request_id:
+          type: string
+          title: Request Id
+      additionalProperties: false
+      type: object
+      required:
+      - code
+      - message
+      - request_id
+      title: ApiError
+    BibleReference:
+      properties:
+        book_code:
+          type: string
+          maxLength: 10
+          minLength: 2
+          title: Book Code
+        chapter:
+          type: integer
+          minimum: 1.0
+          title: Chapter
+        verse:
+          type: integer
+          minimum: 1.0
+          title: Verse
+      additionalProperties: false
+      type: object
+      required:
+      - book_code
+      - chapter
+      - verse
+      title: BibleReference
+    Card:
+      properties:
+        id:
+          type: string
+          title: Id
+        theme:
+          $ref: '#/components/schemas/Theme'
+        title_pt:
+          type: string
+          minLength: 1
+          title: Title Pt
+        message_pt:
+          type: string
+          minLength: 1
+          title: Message Pt
+        reflection_pt:
+          type: string
+          minLength: 1
+          title: Reflection Pt
+        question_pt:
+          type: string
+          minLength: 1
+          title: Question Pt
+        reference:
+          $ref: '#/components/schemas/BibleReference'
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - theme
+      - title_pt
+      - message_pt
+      - reflection_pt
+      - question_pt
+      - reference
+      title: Card
+    CheckoutRequest:
+      properties:
+        product_id:
+          type: string
+          maxLength: 40
+          minLength: 1
+          title: Product Id
+      additionalProperties: false
+      type: object
+      required:
+      - product_id
+      title: CheckoutRequest
+    CheckoutResponse:
+      properties:
+        purchase_id:
+          type: string
+          format: uuid
+          title: Purchase Id
+        product_id:
+          type: string
+          title: Product Id
+        status:
+          type: string
+          enum:
+          - CREATED
+          - PENDING
+          - VERIFIED
+          title: Status
+        checkout_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Checkout Url
+        price_cents:
+          type: integer
+          minimum: 0.0
+          title: Price Cents
+        currency:
+          type: string
+          const: BRL
+          title: Currency
+      additionalProperties: false
+      type: object
+      required:
+      - purchase_id
+      - product_id
+      - status
+      - checkout_url
+      - price_cents
+      - currency
+      title: CheckoutResponse
+    CreditPackage:
+      properties:
+        product_id:
+          type: string
+          title: Product Id
+        credits:
+          type: integer
+          minimum: 1.0
+          title: Credits
+        currency:
+          type: string
+          pattern: ^BRL$
+          title: Currency
+        price_cents:
+          type: integer
+          minimum: 0.0
+          title: Price Cents
+      type: object
+      required:
+      - product_id
+      - credits
+      - currency
+      - price_cents
+      title: CreditPackage
+    CreditPackages:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/CreditPackage'
+          type: array
+          title: Items
+      type: object
+      required:
+      - items
+      title: CreditPackages
+    DailyInspiration:
+      properties:
+        date:
+          type: string
+          format: date
+          title: Date
+        source:
+          type: string
+          enum:
+          - llm_free
+          - local_fallback
+          title: Source
+        card:
+          $ref: '#/components/schemas/Card'
+        cost_credits:
+          type: integer
+          const: 0
+          title: Cost Credits
+        reused:
+          type: boolean
+          title: Reused
+      additionalProperties: false
+      type: object
+      required:
+      - date
+      - source
+      - card
+      - cost_credits
+      - reused
+      title: DailyInspiration
+    ExtraGenerationRequest:
+      properties:
+        theme:
+          $ref: '#/components/schemas/Theme'
+        reference:
+          anyOf:
+          - $ref: '#/components/schemas/BibleReference'
+          - type: 'null'
+      additionalProperties: false
+      type: object
+      required:
+      - theme
+      title: ExtraGenerationRequest
+    GenerationStatus:
+      properties:
+        generation_id:
+          type: string
+          format: uuid
+          title: Generation Id
+        state:
+          type: string
+          enum:
+          - PENDING
+          - SUCCEEDED
+          - FAILED
+          title: State
+        charged_credits:
+          type: integer
+          maximum: 1.0
+          minimum: 0.0
+          title: Charged Credits
+        card:
+          anyOf:
+          - $ref: '#/components/schemas/Card'
+          - type: 'null'
+        error:
+          anyOf:
+          - $ref: '#/components/schemas/ApiError'
+          - type: 'null'
+      additionalProperties: false
+      type: object
+      required:
+      - generation_id
+      - state
+      - charged_credits
+      title: GenerationStatus
+    LedgerItem:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        delta:
+          type: integer
+          title: Delta
+        reason:
+          type: string
+          title: Reason
+        created_at:
+          type: string
+          title: Created At
+      type: object
+      required:
+      - id
+      - delta
+      - reason
+      - created_at
+      title: LedgerItem
+    LedgerPage:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/LedgerItem'
+          type: array
+          title: Items
+        next_cursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Next Cursor
+      type: object
+      required:
+      - items
+      - next_cursor
+      title: LedgerPage
+    PurchaseStatus:
+      properties:
+        status:
+          type: string
+          enum:
+          - PENDING
+          - VERIFIED
+          - REJECTED
+          title: Status
+        credits_granted:
+          type: integer
+          minimum: 0.0
+          title: Credits Granted
+        transaction_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Transaction Id
+      additionalProperties: false
+      type: object
+      required:
+      - status
+      - credits_granted
+      title: PurchaseStatus
+    PurchaseVerifyRequest:
+      properties:
+        provider:
+          type: string
+          const: sumup
+          title: Provider
+        purchase_id:
+          type: string
+          format: uuid
+          title: Purchase Id
+      additionalProperties: false
+      type: object
+      required:
+      - provider
+      - purchase_id
+      title: PurchaseVerifyRequest
+    Theme:
+      type: string
+      enum:
+      - esperanca
+      - gratidao
+      - coragem
+      - paz
+      - perseveranca
+      title: Theme
+    WalletResponse:
+      properties:
+        balance:
+          type: integer
+          minimum: 0.0
+          title: Balance
+        reserved:
+          type: integer
+          minimum: 0.0
+          title: Reserved
+        available:
+          type: integer
+          minimum: 0.0
+          title: Available
+        synced_at:
+          type: string
+          format: date-time
+          title: Synced At
+      additionalProperties: false
+      type: object
+      required:
+      - balance
+      - reserved
+      - available
+      - synced_at
+      title: WalletResponse

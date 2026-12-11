@@ -1,0 +1,45 @@
+# Segredos, dados privados e versões de trabalho
+.env
+.env.*
+!.env.example
+local.properties
+secrets.properties
+*.jks
+*.keystore
+*.pem
+*.p12
+*.key
+**/google-services.json
+**/*service-account*.json
+**/*credentials*.json
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.dump
+*.backup
+*.bak
+*.zip
+*.apk
+*.aab
+*.log
+**/build/
+.gradle/
+.idea/
+.venv/
+**/__pycache__/
+.pytest_cache/
+# Arquivos editoriais não homologados e dados bíblicos protegidos
+dados_reservados/
+android/data/src/main/assets/biblia_licenciada.json
+android/data/src/main/assets/indices_hinarios_aprovados.json
+previews/
+preview/
+prototipos/
+capturas/
+
+# Referências e letras privadas somente para ensaios locais
+android/data/src/main/assets/indices_hinarios_referencia.json
+android/data/src/main/assets/letras_hinos_aprovadas.json
+dados_reservados/

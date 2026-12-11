@@ -1,0 +1,24 @@
+{
+  "currency": "BRL",
+  "reference_unit_price_cents": 75,
+  "packages": [
+    {
+      "product_id": "creditos_5",
+      "credits": 5,
+      "currency": "BRL",
+      "price_cents": 450
+    },
+    {
+      "product_id": "creditos_15",
+      "credits": 15,
+      "currency": "BRL",
+      "price_cents": 1100
+    },
+    {
+      "product_id": "creditos_30",
+      "credits": 30,
+      "currency": "BRL",
+      "price_cents": 2400
+    }
+  ]
+}

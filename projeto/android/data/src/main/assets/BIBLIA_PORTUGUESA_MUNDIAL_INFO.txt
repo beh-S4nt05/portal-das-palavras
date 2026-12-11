@@ -1,0 +1,7 @@
+Fonte: Bíblia Portuguesa Mundial (porbrbsl), eBible.org.
+Idioma: português brasileiro.
+Escopo empacotado: 66 livros canônicos, 1.189 capítulos e 31.103 versículos.
+Cinco referências sem texto na edição de origem são preservadas para manter a numeração; a tela informa essa ausência.
+Status da fonte: domínio público; tradução ainda em revisão pelo projeto de origem.
+Crédito e referência: https://ebible.org/bible/details.php?id=porbrbsl
+Pacote de origem usado: https://ebible.org/Scriptures/porbrbsl_vpl.zip

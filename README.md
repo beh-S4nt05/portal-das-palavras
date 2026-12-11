@@ -489,7 +489,7 @@ Testes são obrigatórios **em todas** as fases, não somente na fase 08. Se o P
 ### Checklist técnico e operacional
 
 - [ ] Python 3.11+, dependências e `pip install -e .` funcionam no Linux do mantenedor.
-- [ ] OpenAPI versionado é igual ao gerado pelo FastAPI, sem quebrar DTOs Retrofit.
+- [x] OpenAPI versionado é igual ao gerado pelo FastAPI, sem quebrar DTOs Retrofit.
 - [ ] Correções dos **quatro achados do Codex** demonstradas por testes de regressão.
 - [ ] Testes unitários, integração, E2E e instrumentados aprovados com ambiente registrado.
 - [ ] PostgreSQL real, concorrência, migrations e monitoramento homologados.

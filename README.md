@@ -474,7 +474,7 @@ Testes são obrigatórios **em todas** as fases, não somente na fase 08. Se o P
 - [ ] Home apresenta 7/14/21 cartões bíblicos e 3 destaques de hinos fixos (10/17/24 no total).
 - [ ] Inspiração diária gratuita muda com a data, funciona offline e não consome créditos.
 - [ ] Gemini gera reflexões em pt-BR com referências válidas; falhas não debitam créditos.
-- [ ] Repetir solicitação após perda de resposta não gera nova cobrança nem geração duplicada.
+- [x] Repetir solicitação após perda de resposta não gera nova cobrança nem geração duplicada.
 - [ ] Saldo no cabeçalho, modal apenas na solicitação extra sem créditos, preços 5/15/30 corretos.
 - [ ] Checkout sandbox, verificação no servidor, estorno/chargeback e reconciliação idempotente validados.
 - [ ] Login, saída e troca de contas isolam completamente operações e dados remotos.
